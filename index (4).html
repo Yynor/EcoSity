@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142a32">
+<meta name="description" content="Данные говорят: интерактивный практикум по статистике и бизнес-аналитике. Исследуй данные кофеен и прими своё бизнес-решение.">
+<title>Данные говорят — статистика и бизнес-аналитика</title>
+<style>
+:root{
+  --ink:#142a32;--muted:#51656a;--paper:#f5f4ed;--white:#fffefa;
+  --line:#ccd5ce;--green:#136656;--mint:#bdf2a3;--yellow:#ffcc72;
+  --dark:#142a32;--blue:#92c7f7;--radius:20px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
+a{color:inherit}
+button,input,select{font:inherit}
+button,select,summary,input[type=range]{cursor:pointer}
+button,a,select,input,summary{touch-action:manipulation}
+:focus-visible{outline:3px solid #c57500;outline-offset:4px}
+.wrap{width:min(1160px,92%);margin:auto}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{line-height:1.08}
+h1,h2{letter-spacing:-.055em}
+h1{font-size:clamp(3.6rem,8.8vw,7.8rem);margin-bottom:20px}
+h2{font-size:clamp(2.25rem,5vw,4.3rem);margin-bottom:15px}
+h3{font-size:1.3rem;margin-bottom:10px}
+section{padding:clamp(48px,7vw,90px) 0}
+.ey,.badge,.brand,.mono,.big-no{font-family:ui-monospace,Consolas,monospace}
+.ey,.badge{font-size:.77rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.ey{color:var(--green);margin-bottom:13px}
+.lead{color:var(--muted);max-width:740px;font-size:1.1rem}
+.top{background:var(--dark);color:white;position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff25}
+nav{min-height:59px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{text-decoration:none;font-weight:800;white-space:nowrap}
+.brand b{color:var(--mint)}
+.links{display:flex;gap:18px;align-items:center}
+.links a{font-size:.89rem;text-decoration:none;color:#dce7e5}
+.links a:hover{text-decoration:underline}
+.hero{background:var(--dark);color:white;padding:clamp(46px,7vw,90px) 0}
+.hero-grid,.split{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,5vw,68px);align-items:center}
+.hero h1 span{color:var(--mint)}
+.hero .lead{color:#d6e3df;max-width:580px}
+.hero .ey,.night .ey{color:var(--mint)}
+.action{
+  display:inline-block;border:0;border-radius:10px;padding:12px 19px;
+  font-weight:750;text-decoration:none;background:var(--mint);color:var(--ink)
+}
+.action:hover{filter:brightness(.95)}
+.outline{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.poster{
+  position:relative;padding:clamp(22px,4vw,40px);border-radius:var(--radius);
+  background:#203e46;box-shadow:8px 8px 0 #0b2027;border:1px solid #476067
+}
+.poster svg{width:100%;height:auto;display:block;margin:18px 0}
+.poster .badge{color:var(--yellow)}
+.poster p{margin:0;color:#e4efeb}
+.strip{background:var(--mint);padding:12px 0;font:700 .85rem/1.5 ui-monospace,monospace}
+.strip .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.grid3,.metrics,.jobs{display:grid;gap:14px}
+.grid3{grid-template-columns:repeat(3,1fr)}
+.card,.panel,details{
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--white)
+}
+.card,.panel{padding:clamp(17px,2.6vw,30px)}
+.card p:last-child,.panel p:last-child{margin-bottom:0}
+.card p{color:var(--muted)}
+.big-no{font-size:2.2rem;color:var(--green);font-weight:800;display:block;margin-bottom:16px}
+.tinted{background:#e6ede5}
+.panel{margin-top:22px}
+.row,.tools,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.row{justify-content:space-between}
+.controls{align-items:end}
+.controls label{display:grid;gap:5px;color:var(--muted);font-size:.86rem;font-weight:650}
+select{padding:8px 30px 8px 10px;background:var(--white);color:var(--ink);border:1px solid #9aaea5;border-radius:8px}
+.metrics{grid-template-columns:repeat(4,1fr);margin:22px 0}
+.metric{padding:15px;background:#edf2e9;border-radius:12px;min-width:0}
+.metric:first-child{background:var(--mint)}
+.metric span,.small{font-size:.89rem;color:var(--muted)}
+.metric strong{display:block;font-size:clamp(1.22rem,2.8vw,2rem);letter-spacing:-.055em;line-height:1.3}
+.chart-scroll,.table-scroll{overflow-x:auto}
+figure{margin:0}
+figcaption{font-weight:750;margin-bottom:7px}
+#chart{display:block;width:100%;min-width:535px;height:auto}
+.note{border-left:4px solid var(--green);padding:10px 14px;background:#edf4eb;margin:13px 0 0}
+details{padding:12px 16px;margin-top:14px}
+summary{font-weight:700}
+details p{margin:10px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.83rem;color:var(--muted)}
+th:first-child,td:first-child{text-align:left}
+.night{background:var(--dark);color:white}
+.night .lead{color:#d0dfdd}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:25px 0}
+.case{background:#213e46;border:1px solid #4b6569;border-radius:16px;padding:20px}
+.case .badge{color:var(--mint)}
+.spark{display:flex;gap:5px;height:100px;align-items:end;margin:18px 0}
+.spark i{flex:1;border-radius:4px 4px 0 0;background:var(--mint)}
+.case:nth-child(2) .spark i{background:var(--yellow)}
+.case p{margin:0;color:#d9e6e2}
+.night details{background:#203b43;color:white;border-color:#496168}
+.sim{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px;align-items:start}
+.slider{display:block;margin:18px 0 5px;font-weight:700}
+.slider output{float:right;color:var(--green)}
+input[type=range]{width:100%;accent-color:var(--green)}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem}
+.ticket{background:#fff1cf;border:1px solid #d8bf82}
+.ticket dl{margin:12px 0}
+.ticket dl div{display:flex;align-items:baseline;justify-content:space-between;gap:15px;border-bottom:1px dashed #bdad84;padding:8px 0}
+.ticket dd{margin:0;font-weight:750;text-align:right}
+.ticket .profit{font-size:1.24rem}
+.jobs{grid-template-columns:1fr 1fr;margin-top:22px}
+.jobs .badge{display:inline-block;background:#def1dd;padding:4px 8px;border-radius:6px;margin-bottom:12px}
+.quiz-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+progress{width:min(180px,35%);accent-color:var(--green)}
+.options{display:grid;gap:9px;margin:15px 0}
+.option{text-align:left;padding:11px 15px;border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px}
+.option:not(:disabled):hover{border-color:var(--green);background:#eff7ed}
+.option:disabled{cursor:default;opacity:1}
+.option.right{background:#d6efc9;border-color:#649851}
+.option.wrong{background:#ffe0c9;border-color:#c97f49}
+#quizMsg{margin:10px 0}
+footer{background:var(--dark);color:white;padding:30px 0}
+footer p{margin:4px 0}
+footer .ey{color:var(--mint)}
+[hidden]{display:none!important}
+@media(max-width:830px){
+ .hero-grid,.sim{grid-template-columns:1fr}
+ .poster{max-width:570px}
+ .poster svg{max-height:140px}
+ .metrics{grid-template-columns:1fr 1fr}
+ .grid3{grid-template-columns:1fr}
+ .big-no{float:left;margin:0 16px 10px 0}
+}
+@media(max-width:640px){
+ .links{overflow-x:auto;gap:15px;padding:8px 2px}
+ .links a{white-space:nowrap}
+ nav{display:block;padding:8px 0 0}
+ html{scroll-padding-top:96px}
+ .case-grid,.jobs{grid-template-columns:1fr}
+ .strip .wrap span:last-child{display:none}
+ .controls label{flex:1}
+ .controls select{width:100%;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="wrap" aria-label="Главное меню">
+    <a class="brand" href="#home"><b>Σ /</b> Данные говорят</a>
+    <div class="links">
+      <a href="#dashboard">Панель</a>
+      <a href="#case">Расследование</a>
+      <a href="#sim">Симулятор</a>
+      <a href="#career">Профессия</a>
+      <a href="#test">Тест</a>
+    </div>
+  </nav>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="ey">Введение в профессию / цифровой практикум</p>
+        <h1>Данные<br><span>говорят.</span></h1>
+        <p class="lead">Статистика — наука о данных. Но таблица сама не подскажет, открывать ли вторую кофейню. Для этого нужен человек, который задаст правильный вопрос. Сегодня это ты.</p>
+        <a class="action" href="#dashboard">Открыть панель аналитика ↓</a>
+      </div>
+      <aside class="poster">
+        <span class="badge">Дело № 01 / сеть «Выборка»</span>
+        <svg viewBox="0 0 340 145" role="img" aria-label="Иллюстрация: две линии с разной динамикой">
+          <g stroke="#42616a" stroke-width="1">
+            <path d="M0 25H340 M0 65H340 M0 105H340 M40 0V145 M110 0V145 M180 0V145 M250 0V145 M320 0V145"/>
+          </g>
+          <path d="M5 96L55 78 105 86 155 61 205 65 255 45 330 37" fill="none" stroke="#bdf2a3" stroke-width="5"/>
+          <path d="M5 113L55 122 105 46 155 104 205 28 255 85 330 16" fill="none" stroke="#ffcc72" stroke-width="4" stroke-dasharray="8 6"/>
+          <circle cx="330" cy="37" r="6" fill="#bdf2a3"/>
+        </svg>
+        <p><b>Записка владельца:</b> «Три точки, цены похожи. Почему касса в конце дня разная — и что мне с этим делать?»</p>
+      </aside>
+    </div>
+  </section>
+  <div class="strip"><div class="wrap">
+    <span>03 кофейни</span><span>28 дней наблюдений</span><span>01 решение за тобой</span>
+  </div></div>
+
+  <section class="wrap" id="method">
+    <p class="ey">01 / Маршрут исследования</p>
+    <h2>Что делает статистик?</h2>
+    <p class="lead">Представь, что владелец прислал фотографию очереди и написал: «Мы стали популярнее». У статистика к этой фотографии найдётся три вопроса.</p>
+    <div class="grid3">
+      <article class="card"><span class="big-no">01</span><h3>Что измеряем?</h3><p>Длина очереди может вырасти из-за спроса, а может — из-за медленного обслуживания. Чтобы измерить продажи, берём число оплаченных заказов.</p></article>
+      <article class="card"><span class="big-no">02</span><h3>С чем сравниваем?</h3><p>Утро понедельника и вечер субботы — разные условия. Сравним одинаковые дни недели и посмотрим не один день, а несколько недель.</p></article>
+      <article class="card"><span class="big-no">03</span><h3>Что утверждаем?</h3><p>«Заказов стало больше» — наблюдение. «Это сработала реклама» — объяснение, для которого понадобится отдельная проверка.</p></article>
+    </div>
+  </section>
+
+  <section class="tinted" id="dashboard"><div class="wrap">
+    <p class="ey">02 / Аналитическая панель</p>
+    <h2>Город в трёх кофейнях</h2>
+    <p class="lead">Посмотри, где покупают кофе в будни, а где — в выходные. Начни с «Кампуса», затем переключись на «Парк». Какой точке ты бы предложил дополнительную смену бариста в субботу?</p>
+    <noscript><p class="note">Для графика, симулятора и теста нужен включённый JavaScript.</p></noscript>
+    <div class="panel">
+      <div class="row">
+        <div class="controls">
+          <label>Кофейня<select id="shop">
+            <option value="all">Вся сеть</option>
+            <option>Центр</option><option>Кампус</option><option>Парк</option>
+          </select></label>
+          <label>Период<select id="period">
+            <option value="28">1–28 сентября</option><option value="14">15–28 сентября</option><option value="7">22–28 сентября</option>
+          </select></label>
+          <label>На графике<select id="measure">
+            <option value="rev">Выручка</option><option value="cups">Продажи</option>
+          </select></label>
+        </div>
+        <button class="action outline" id="csv" type="button">↓ Скачать CSV</button>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>Выручка за период</span><strong id="totalRev">—</strong></div>
+        <div class="metric"><span>Продано стаканов</span><strong id="totalCups">—</strong></div>
+        <div class="metric"><span>Средняя цена стакана</span><strong id="avgPrice">—</strong></div>
+        <div class="metric"><span>Медиана выручки за день</span><strong id="medRev">—</strong></div>
+      </div>
+      <figure>
+        <figcaption id="chartTitle">Динамика по дням</figcaption>
+        <div class="chart-scroll">
+          <svg id="chart" viewBox="0 0 900 240" role="img" aria-labelledby="chartTitle"></svg>
+        </div>
+      </figure>
+      <p class="note" id="insight" aria-live="polite"></p>
+      <details><summary>Показать данные графика</summary>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Дата</th><th>День</th><th>Стаканы, шт.</th><th>Выручка, ₽</th></tr></thead>
+          <tbody id="tableBody"></tbody>
+        </table></div>
+      </details>
+      <p class="small" style="margin:15px 0 0">Источник: искусственный набор для учебного проекта, сентябрь 2025 года. В модели один заказ — один стакан. При выборе всей сети значения трёх точек складываются по дням. CSV содержит исходные строки выбранных точек и дат.</p>
+    </div>
+  </div></section>
+
+  <section class="night" id="case"><div class="wrap">
+    <p class="ey">03 / Статистическое расследование</p>
+    <h2>Две средние. Одна ловушка.</h2>
+    <p class="lead">Отдельная задача: тебе предлагают управлять одной из двух точек. Обе приносят в среднем 10 000 ₽ в день. Одинаково ли легко планировать их работу?</p>
+    <div class="case-grid">
+      <article class="case">
+        <span class="badge">Точка А / у офисов</span>
+        <div class="spark" aria-hidden="true"><i style="height:48%"></i><i style="height:50%"></i><i style="height:52%"></i><i style="height:49%"></i><i style="height:51%"></i></div>
+        <p>Выручка по дням, тыс. ₽:<br><b>9,6 · 10 · 10,4 · 9,8 · 10,2</b></p>
+      </article>
+      <article class="case">
+        <span class="badge">Точка Б / у концертного зала</span>
+        <div class="spark" aria-hidden="true"><i style="height:25%"></i><i style="height:25%"></i><i style="height:100%"></i><i style="height:25%"></i><i style="height:75%"></i></div>
+        <p>Выручка по дням, тыс. ₽:<br><b>5 · 5 · 20 · 5 · 15</b></p>
+      </article>
+    </div>
+    <details><summary>Открыть заключение аналитика</summary>
+      <p>За пять дней каждая точка получила 50 000 ₽. Но у точки А размах — разница между максимумом и минимумом — всего <b>800 ₽</b>. У точки Б — <b>15 000 ₽</b>.</p>
+      <p>Медиана даёт ещё одну подсказку: у А это 10 000 ₽, у Б — 5 000 ₽. Иными словами, в трёх из пяти наблюдавшихся дней точка Б собирала лишь половину своей средней выручки.</p>
+      <p><b>Решение:</b> прежде чем ставить одинаковое число сотрудников каждый день, сопоставить продажи точки Б с расписанием концертов. Пяти дней мало, чтобы считать связь доказанной.</p>
+    </details>
+  </div></section>
+
+  <section class="wrap" id="sim">
+    <p class="ey">04 / Симулятор бизнес-решений</p>
+    <h2>Дороже — не значит выгоднее</h2>
+    <p class="lead">Теперь у тебя своя точка. Аренда и смена бариста обходятся в 4 000 ₽ в день. Поставщик поднял цену на ингредиенты: останется ли прежняя цена кофе лучшим выбором?</p>
+    <div class="sim">
+      <div class="panel">
+        <h3>Условия эксперимента</h3>
+        <label class="slider" for="price">Цена стакана <output id="po" for="price"></output></label>
+        <input type="range" id="price" min="100" max="220" step="20" value="160">
+        <div class="ends"><span>100 ₽</span><span>220 ₽</span></div>
+        <label class="slider" for="cost">Затраты на стакан <output id="co" for="cost"></output></label>
+        <input type="range" id="cost" min="20" max="100" step="5" value="40">
+        <div class="ends"><span>20 ₽</span><span>100 ₽</span></div>
+        <p class="small" style="margin-top:18px">Количество покупателей задано для каждой цены в учебной модели. Себестоимость меняет прибыль, но не спрос.</p>
+      </div>
+      <div class="panel ticket">
+        <p class="ey">Расчётный лист / один день</p>
+        <h3>Что останется в кассе?</h3>
+        <dl>
+          <div><dt>Продано стаканов</dt><dd id="sCups"></dd></div>
+          <div><dt>Выручка</dt><dd id="sRev"></dd></div>
+          <div><dt>Затраты на стаканы и ингредиенты</dt><dd id="sVar"></dd></div>
+          <div><dt>Постоянные расходы</dt><dd>4 000 ₽</dd></div>
+          <div class="profit"><dt><b>Прибыль</b></dt><dd id="sProfit"></dd></div>
+        </dl>
+        <button class="action outline" type="button" id="compare">Сравнить с лучшим вариантом</button>
+        <p id="simNote" class="note" hidden aria-live="polite"></p>
+      </div>
+    </div>
+    <details><summary>Проверить все семь вариантов цены</summary>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Цена, ₽</th><th>Спрос, шт.</th><th>Выручка, ₽</th><th>Прибыль, ₽</th></tr></thead>
+        <tbody id="simRows"></tbody>
+      </table></div>
+      <p class="small">Прибыль в модели = (цена − затраты на стакан) × число проданных стаканов − 4 000 ₽. Налоги и прочие расходы не моделируются.</p>
+    </details>
+  </section>
+
+  <section class="tinted" id="career"><div class="wrap">
+    <p class="ey">05 / Введение в профессию</p>
+    <h2>Кто стоит за решением?</h2>
+    <p class="lead">Статистик и бизнес-аналитик могут работать над одной задачей. Различие хорошо видно в том, какой вопрос каждый задаёт владельцу кофейни.</p>
+    <div class="jobs">
+      <article class="card"><span class="badge">Статистик</span>
+        <h3>«Насколько надёжен вывод?»</h3>
+        <p>Проверяет качество наблюдений, оценивает разброс, выбирает способ сравнения. Если после акции продажи выросли, выясняет, не объясняется ли разница выходными или случайным колебанием.</p>
+        <p><b>Результат работы:</b> обоснованный вывод с указанием его ограничений.</p>
+      </article>
+      <article class="card"><span class="badge">Бизнес-аналитик</span>
+        <h3>«Какое решение мы принимаем?»</h3>
+        <p>Уточняет цель владельца, разбирает процесс обслуживания и предлагает изменения. Например, вместо скидки проверяет идею открыть вторую кассу в часы длинных очередей.</p>
+        <p><b>Результат работы:</b> предложение, критерий успеха и план проверки.</p>
+      </article>
+    </div>
+    <details><summary>Какие инструменты пригодятся начинающему?</summary>
+      <p><b>Excel или электронные таблицы</b> — проверить исходные строки и собрать сводную таблицу. Можно начать с CSV из панели выше.</p>
+      <p><b>SQL</b> — получить из базы заказы нужной кофейни за выбранный период.</p>
+      <p><b>Python или R</b> — автоматизировать расчёты и исследовать данные. <b>BI-система</b> — собрать панель, которой сможет пользоваться управляющий.</p>
+      <p>Но первый инструмент не программа, а вопрос. Если бизнесу нужна прибыль, идеально построенный график выручки всё равно не даст полного ответа.</p>
+    </details>
+  </div></section>
+
+  <section class="wrap" id="test">
+    <p class="ey">06 / Финальная проверка</p>
+    <h2>Защити своё решение</h2>
+    <p class="lead">Четыре короткие ситуации из работы аналитика. Выбирай ответ — после каждого появится разбор.</p>
+    <div class="panel">
+      <div class="quiz-head">
+        <p id="quizCount" class="ey" style="margin:0"></p>
+        <progress id="progress" max="4" value="0" aria-label="Отвечено вопросов"></progress>
+      </div>
+      <h3 id="qTitle" style="margin-top:16px" tabindex="-1"></h3>
+      <div class="options" id="options"></div>
+      <p id="quizMsg" role="status"></p>
+      <button type="button" id="next" class="action" hidden>Следующий вопрос →</button>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap row">
+  <div>
+    <p class="ey">Σ / Данные говорят</p>
+    <!-- АВТОР ПРОЕКТА: Карасев Денис, 105 группа -->
+    <p>Автор проекта: Карасев Денис · Группа 105</p>
+    <p>«Введение в профессию» · Статистика и бизнес-аналитика</p>
+  </div>
+  <a href="#home">Вернуться наверх ↑</a>
+</div></footer>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const fmt = new Intl.NumberFormat('ru-RU', {maximumFractionDigits:1});
+const num = n => fmt.format(n);
+const rub = n => num(n)+' ₽';
+const dayNames=['пн','вт','ср','чт','пт','сб','вс'];
+const pad=n=>String(n).padStart(2,'0');
+
+// Набор воспроизводим: при каждом открытии получаются те же данные.
+const locations=[
+  {name:'Центр', price:180, week:[98,102,105,101,115,91,80]},
+  {name:'Кампус',price:140, week:[117,124,119,126,112,47,35]},
+  {name:'Парк',  price:160, week:[52,55,58,55,72,138,129]}
+];
+const raw=[];
+for(let day=1;day<=28;day++){
+  locations.forEach((s,i)=>{
+    const weekday=(day-1)%7;
+    const variation=((day*11+i*7)%13)-6;
+    const cups=s.week[weekday]+variation+2*Math.floor((day-1)/7);
+    raw.push({day,weekday,shop:s.name,cups,price:s.price,rev:cups*s.price});
+  });
+}
+function selected(){
+  const start=29-Number($('period').value);
+  return raw.filter(r=>r.day>=start && ($('shop').value==='all'||r.shop===$('shop').value));
+}
+function byDay(rows){
+  const days=new Map();
+  for(const r of rows){
+    if(!days.has(r.day)) days.set(r.day,{day:r.day,weekday:r.weekday,cups:0,rev:0});
+    const d=days.get(r.day);
+    d.cups+=r.cups; d.rev+=r.rev;
+  }
+  return [...days.values()];
+}
+const sum=(arr,key)=>arr.reduce((a,r)=>a+r[key],0);
+function median(arr){
+  const a=[...arr].sort((x,y)=>x-y), i=Math.floor(a.length/2);
+  return a.length%2?a[i]:(a[i-1]+a[i])/2;
+}
+function svgChart(days,key){
+  const left=65,right=880,top=22,bottom=200;
+  const maximum=Math.max(...days.map(d=>d[key]));
+  const step=key==='rev'?(maximum>30000?5000:2000):(maximum>200?40:20);
+  const cap=Math.ceil(maximum/step)*step;
+  const x=i=>left+(right-left)*i/(days.length-1);
+  const y=v=>bottom-(bottom-top)*v/cap;
+  let out='';
+  for(let i=0;i<=4;i++){
+    const value=cap*i/4, yy=y(value);
+    out+=`<line x1="${left}" x2="${right}" y1="${yy}" y2="${yy}" stroke="#d7dfd8"/>
+    <text x="${left-8}" y="${yy+4}" text-anchor="end" font-size="13" fill="#465959">${num(value)}</text>`;
+  }
+  const pts=days.map((d,i)=>`${x(i)},${y(d[key])}`).join(' ');
+  out+=`<polygon points="${left},${bottom} ${pts} ${right},${bottom}" fill="#63ad862a"/>
+    <polyline points="${pts}" fill="none" stroke="#136656" stroke-width="3" stroke-linejoin="round"/>`;
+  days.forEach((d,i)=>{
+    const weekend=d.weekday>=5;
+    out+=`<circle cx="${x(i)}" cy="${y(d[key])}" r="${weekend?5:3.5}" fill="${weekend?'#ffcc72':'#136656'}" stroke="#136656">
+      <title>${pad(d.day)}.09, ${dayNames[d.weekday]}: ${num(d[key])} ${key==='rev'?'₽':'шт.'}</title></circle>`;
+    if(days.length<=14||i%3===0||i===days.length-1)
+      out+=`<text x="${x(i)}" y="224" text-anchor="middle" font-size="13" fill="#465959">${pad(d.day)}.09</text>`;
+  });
+  $('chart').innerHTML=out;
+}
+function dashboard(){
+  const days=byDay(selected()),key=$('measure').value;
+  const rev=sum(days,'rev'),cups=sum(days,'cups');
+  $('totalRev').textContent=rub(rev);
+  $('totalCups').textContent=num(cups);
+  $('avgPrice').textContent=rub(rev/cups);
+  $('medRev').textContent=rub(median(days.map(d=>d.rev)));
+  $('chartTitle').textContent=(key==='rev'?'Выручка, ₽':'Продано стаканов, шт.')+' по дням · жёлтые точки — выходные';
+  svgChart(days,key);
+  const work=days.filter(d=>d.weekday<5),weekend=days.filter(d=>d.weekday>=5);
+  const w=sum(work,key)/work.length,e=sum(weekend,key)/weekend.length;
+  const unit=key==='rev'?rub:v=>num(v)+' шт.';
+  const pct=Math.abs((e-w)/w*100);
+  $('insight').textContent=`В среднем за будний день — ${unit(w)}, за выходной — ${unit(e)}. В выбранных данных показатель в выходные ${e>=w?'выше':'ниже'} на ${num(pct)}%.`;
+  $('tableBody').innerHTML=days.map(d=>`<tr><td>${pad(d.day)}.09.2025</td><td>${dayNames[d.weekday]}</td><td>${num(d.cups)}</td><td>${num(d.rev)}</td></tr>`).join('');
+}
+['shop','period','measure'].forEach(id=>$(id).addEventListener('change',dashboard));
+$('csv').addEventListener('click',()=>{
+  const lines=['Дата;Кофейня;Цена за стакан (руб.);Продано (шт.);Выручка (руб.)',
+    ...selected().map(r=>`2025-09-${pad(r.day)};${r.shop};${r.price};${r.cups};${r.rev}`)];
+  const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='coffee-data.csv';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+});
+dashboard();
+
+// Симулятор использует отдельную модель спроса, а не строки панели.
+const prices=[100,120,140,160,180,200,220], demand=[120,116,110,100,85,66,45];
+let comparison=false;
+function simulate(){
+  const price=+$('price').value,cost=+$('cost').value;
+  const scenarios=prices.map((p,i)=>({p,n:demand[i],rev:p*demand[i],profit:(p-cost)*demand[i]-4000}));
+  const d=scenarios.find(s=>s.p===price);
+  $('po').value=rub(price);$('co').value=rub(cost);
+  $('price').setAttribute('aria-valuetext',rub(price));$('cost').setAttribute('aria-valuetext',rub(cost));
+  $('sCups').textContent=num(d.n);$('sRev').textContent=rub(d.rev);
+  $('sVar').textContent=rub(cost*d.n);$('sProfit').textContent=rub(d.profit);
+  $('simRows').innerHTML=scenarios.map(s=>`<tr><td>${s.p}</td><td>${s.n}</td><td>${num(s.rev)}</td><td>${num(s.profit)}</td></tr>`).join('');
+  $('simNote').hidden=!comparison;
+  if(comparison){
+    const max=Math.max(...scenarios.map(s=>s.profit));
+    const winners=scenarios.filter(s=>s.profit===max).map(s=>rub(s.p)).join(' или ');
+    $('simNote').textContent=d.profit===max
+      ?`Твой вариант достигает максимальной прибыли среди семи цен: ${rub(max)} в день. Измени затраты на стакан и сравни результат.`
+      :`При таких затратах максимум дают ${winners}: прибыль ${rub(max)}. Разница с твоим вариантом — ${rub(max-d.profit)} в день.`;
+  }
+}
+['price','cost'].forEach(id=>$(id).addEventListener('input',simulate));
+$('compare').addEventListener('click',()=>{comparison=true;simulate()});
+simulate();
+
+const quiz=[
+  {q:'В парке по субботам продают больше кофе, чем по понедельникам. Что следует из данных панели?',
+   a:['Субботняя реклама точно сработала.','В наблюдавшийся период продажи в субботу выше; причину ещё нужно проверить.','Нужно повысить цену во всех трёх кофейнях.'],
+   ok:1,why:'Панель описывает продажи, но не отделяет эффект рекламы от погоды, потока посетителей и других факторов.'},
+  {q:'Выручка за пять дней: 5, 5, 20, 5 и 15 тысяч рублей. Какова медиана?',
+   a:['5 тысяч ₽','10 тысяч ₽','15 тысяч ₽'],
+   ok:0,why:'Упорядочим числа: 5, 5, 5, 15, 20. Центральное значение — 5. Число 10 — это среднее арифметическое.'},
+  {q:'Продано 100 стаканов по 160 ₽. Затраты на стакан — 60 ₽, постоянные расходы — 4 000 ₽. Какова прибыль?',
+   a:['16 000 ₽','10 000 ₽','6 000 ₽'],
+   ok:2,why:'Из 16 000 ₽ выручки вычитаем 6 000 ₽ переменных затрат и 4 000 ₽ постоянных расходов. Остаётся 6 000 ₽.'},
+  {q:'Владелец хочет сократить очередь в обед. Как проверить, помогла ли вторая касса?',
+   a:['Сравнить время ожидания в сопоставимые обеденные часы, учитывая поток заказов.','Посмотреть только на месячную выручку.','Спросить одного гостя, быстро ли его обслужили.'],
+   ok:0,why:'Критерий должен соответствовать цели. Здесь это время ожидания, а не сумма продаж или отдельное впечатление.'}
+];
+let qi=0,score=0,locked=false;
+function renderQuiz(){
+  locked=false;
+  $('next').hidden=true;$('quizMsg').textContent='';$('options').replaceChildren();
+  $('progress').value=qi;
+  if(qi===quiz.length){
+    $('quizCount').textContent='Практикум завершён';
+    $('qTitle').textContent=`Результат: ${score} из ${quiz.length}`;
+    $('quizMsg').textContent=score===4?'Отличная защита: ты различаешь наблюдение и причину, выручку и прибыль.':
+      'Можно вернуться к расследованию и симулятору, а затем проверить себя ещё раз.';
+    $('next').textContent='Пройти снова ↺';$('next').hidden=false;return;
+  }
+  const q=quiz[qi];
+  $('quizCount').textContent=`Ситуация ${qi+1} / ${quiz.length}`;
+  $('qTitle').textContent=q.q;
+  q.a.forEach((text,i)=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='option';b.textContent=text;
+    b.addEventListener('click',()=>{
+      if(locked)return;locked=true;
+      const correct=i===q.ok;if(correct)score++;
+      [...$('options').children].forEach((el,j)=>{
+        el.disabled=true;
+        if(j===q.ok)el.classList.add('right');
+        if(j===i&&!correct)el.classList.add('wrong');
+      });
+      $('quizMsg').textContent=(correct?'Верно. ':'Не совсем. ')+q.why;
+      $('progress').value=qi+1;
+      $('next').textContent=qi===quiz.length-1?'Показать результат →':'Следующий вопрос →';
+      $('next').hidden=false;
+    });
+    $('options').append(b);
+  });
+}
+$('next').addEventListener('click',()=>{
+  if(qi===quiz.length){qi=0;score=0}else qi++;
+  renderQuiz();$('qTitle').focus();
+});
+renderQuiz();
+</script>
+</body>
+</html>
